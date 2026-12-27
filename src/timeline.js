@@ -598,7 +598,7 @@
   }
 
   function handlePanelSearchKeydown(event) {
-    if (event.key !== "Enter") return;
+    if (!model.isConfirmingEnter(event)) return;
     const firstResult = state.panelList?.querySelector(".cgpt-timeline__panel-item-button");
     if (!firstResult) return;
     event.preventDefault();

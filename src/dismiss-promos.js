@@ -157,7 +157,7 @@
       doc.querySelectorAll(CLOSE_BUTTON_SELECTOR).forEach(dismissButton);
     }
 
-    const observer = new win.MutationObserver(scheduleScan);
+    const observer = new win.MutationObserver(() => scheduleScan());
     observer.observe(doc.documentElement, {
       childList: true,
       subtree: true,

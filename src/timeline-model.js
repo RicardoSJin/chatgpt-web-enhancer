@@ -53,6 +53,11 @@
     return current.every((id) => !previous.has(id));
   }
 
+  function isConfirmingEnter(event) {
+    // 中文输入法用 Enter 确认候选词时，不能当作提交；部分浏览器只给出 keyCode 229。
+    return event?.key === "Enter" && !event.isComposing && event.keyCode !== 229;
+  }
+
   function buildQuestionText(parts) {
     return Array.from(parts ?? [])
       .filter((part) => typeof part === "string" || !part?.excluded)
@@ -176,6 +181,7 @@
     getActiveQuestionAtPosition,
     getQuestionRecords,
     getRelativeQuestion,
+    isConfirmingEnter,
     isConversationDomReady,
     mergeOrderedIds,
     normalizeSearchText,
