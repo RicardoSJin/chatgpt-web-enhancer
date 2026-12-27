@@ -34,7 +34,7 @@ ChatGPT 网页增强：一个只有内容脚本的 Chrome / Edge Manifest V3 扩
 | 用途 | 命令 |
 |---|---|
 | 安装依赖 / 构建 / 代码检查 | 无 |
-| 测试 | `node --test tests/*.test.cjs`（34 个用例） |
+| 测试 | `node --test tests/*.test.cjs`（36 个用例） |
 | 语法检查 | `for f in src/*.js demo/demo.js; do node --check "$f"; done`（成功时无输出；PowerShell 写法见 README"本地演示和检查"） |
 | 查看清单版本 | `node -p "require('./manifest.json').version"` |
 | 打包（macOS，生成的 10 个文件与已发布 ZIP 一致） | `mkdir -p dist && zip -q -X -D -r dist/chatgpt-web-enhancer-$(node -p "require('./manifest.json').version").zip manifest.json README.md src -x '*.DS_Store'` |
@@ -116,7 +116,7 @@ README 的"页面契约"一节描述了这些依赖，改选择器时同步更�
 - 每个版本一个提交，同一个提交里：
   - 改 `manifest.json` 的 `version`
   - 改 README 的"当前版本"，在"从旧版本更新"最前面加一段该版本的说明，按需更新"功能"和"页面契约"
-  - 把 `demo/index.html` 里 9 处 `?v=XXYY` 改成新版本（如 0.8.4 → `0804`）
+  - 把 `demo/index.html` 里 9 处 `?v=XXYY` 改成新版本（如 0.8.5 → `0805`）
   - 补测试
 - 发布：`node --test tests/*.test.cjs` → 打包 → 给该提交打 tag `v<版本>` → 创建 GitHub Release `v<版本>`，上传 `chatgpt-web-enhancer-<版本>.zip`，说明写一段中文更新说明（与 README 里那段相近）
 - 资产名格式不要改：GitHub 插件下载器（`RicardoSJin/github-extension-loader`）按 `chatgpt-web-enhancer-*.zip` 匹配本仓库的 Release

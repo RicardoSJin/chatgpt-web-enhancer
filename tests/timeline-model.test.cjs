@@ -8,6 +8,7 @@ const {
   getActiveQuestionAtPosition,
   getQuestionRecords,
   getRelativeQuestion,
+  isConfirmingEnter,
   isConversationDomReady,
   mergeOrderedIds,
   reconcileReplacedBranch,
@@ -170,4 +171,11 @@ test("ordinary virtual mounting does not prune records without a replacement", (
     reconcileReplacedBranch(["u1", "u3"], ["u3", "u5"], []),
     ["u1", "u3", "u5"],
   );
+});
+
+test("Enter used to accept an IME candidate does not submit the question search", () => {
+  assert.equal(isConfirmingEnter({ key: "Enter", isComposing: false, keyCode: 13 }), true);
+  assert.equal(isConfirmingEnter({ key: "Enter", isComposing: true, keyCode: 229 }), false);
+  assert.equal(isConfirmingEnter({ key: "Enter", isComposing: false, keyCode: 229 }), false);
+  assert.equal(isConfirmingEnter({ key: "a", isComposing: false, keyCode: 65 }), false);
 });
